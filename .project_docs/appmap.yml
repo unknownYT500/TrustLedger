@@ -1,0 +1,10 @@
+# AppMap Runtime Execution Mapping Configuration
+name: TrustLedger
+packages:
+  - path: src
+  - path: web/src
+  - path: api
+exclude:
+  - node_modules
+  - dist
+  - tests

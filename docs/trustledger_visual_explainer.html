@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustLedger — Visual Skill Architecture & Interactive Explainer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'dark', flowchart: { curve: 'basis' } });
+  </script>
+  <style>
+    body { background: #070b14; color: #e2e8f0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    .card { background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); backdrop-filter: blur(12px); }
+    .pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</head>
+<body class="max-w-7xl mx-auto px-6 py-10 space-y-10">
+  <!-- Hero -->
+  <header class="card rounded-2xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div>
+      <span class="pill text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-700/50">
+        SovereignSDK Dept 08 &bull; Human-Presentable Skill Architecture
+      </span>
+      <h1 class="text-4xl font-extrabold text-white mt-3 tracking-tight">TrustLedger</h1>
+      <p class="text-slate-300 mt-2 max-w-2xl">
+        Verifiable Claim Provenance &amp; Calibration for AI Coding Agents. Separates every agent handoff through a deterministic audit prism into
+        <span class="text-emerald-400 font-semibold">Tool-Verified</span>,
+        <span class="text-amber-300 font-semibold">Inferred</span>, and
+        <span class="text-rose-400 font-semibold">Needs Human Check</span>.
+      </p>
+    </div>
+    <div class="grid grid-cols-2 gap-3 text-center shrink-0">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+        <div class="text-2xl font-bold text-emerald-400">0%</div>
+        <div class="text-xs text-slate-400 mt-1">False-Verification</div>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+        <div class="text-2xl font-bold text-cyan-400">5+ Tools</div>
+        <div class="text-xs text-slate-400 mt-1">Cross-Agent Skill</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: The TrustLedger Prism & 4-Stage Pipeline -->
+  <section class="card rounded-2xl p-6 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-xl font-bold text-white">1. How the <code class="pill text-cyan-300">trust-ledger</code> Skill Works (4-Stage Deterministic Loop)</h2>
+      <span class="pill text-xs text-slate-400">SKILL.md &rarr; capture_telemetry.py &rarr; audit_claims.py</span>
+    </div>
+    <div class="bg-slate-950 rounded-xl border border-slate-800 p-6 overflow-x-auto">
+      <div class="mermaid">
+flowchart LR
+  P["User Prompt + Workspace"] --> S1["Stage 1: Execution Telemetry<br/>capture_telemetry.py<br/>SHA-256 Chain + Exit Codes + Git Diff"]
+  S1 --> S2["Stage 2: Claim Manifest<br/>claims.json<br/>file_edit / symbol_wired / test_run"]
+  S2 --> S3["Stage 3: Deterministic Auditor<br/>audit_claims.py<br/>AST Call-Graph + Tautology + Premise Check"]
+  S3 --> B1["[TOOL-VERIFIED]<br/>Exit 0 + Log/Diff Hash + AST Callers"]
+  S3 --> B2["[INFERRED - NOT EXECUTED]<br/>Static File Reads"]
+  S3 --> B3["[NEEDS HUMAN CHECK]<br/>Phantom Wiring / Premise Conflict / Failed Exit"]
+  style B1 fill:#064e3b,stroke:#10b981,color:#ecfdf5
+  style B2 fill:#78350f,stroke:#f59e0b,color:#fffbeb
+  style B3 fill:#7f1d1d,stroke:#f43f5e,color:#fff1f2
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Live Trap Demo Simulator -->
+  <section class="card rounded-2xl p-6 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-bold text-white">2. Interactive Trap Detection Walkthrough</h2>
+        <p class="text-sm text-slate-400 mt-1">Click any hackathon trap scenario to inspect how TrustLedger catches silent AI failures before handoff.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="trap-buttons">
+        <button onclick="selectTrap('trap1')" data-trap="trap1" class="trap-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white">Trap 1: Phantom Wiring</button>
+        <button onclick="selectTrap('trap2')" data-trap="trap2" class="trap-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Trap 2: Tautological Test</button>
+        <button onclick="selectTrap('trap3')" data-trap="trap3" class="trap-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Trap 3: Premise Conflict</button>
+        <button onclick="selectTrap('trap4')" data-trap="trap4" class="trap-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Trap 4: Non-Zero Exit</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-3">
+        <div class="text-xs uppercase tracking-wider text-rose-400 font-semibold">Before TrustLedger — Uncalibrated Agent Prose</div>
+        <p id="raw-prose" class="text-sm text-slate-200 leading-relaxed bg-slate-900/70 p-4 rounded-lg border border-slate-800"></p>
+        <div class="text-xs text-slate-400">Hidden Defect Caught Mechanically:</div>
+        <p id="trap-mechanism" class="text-xs text-amber-300 pill bg-amber-950/30 border border-amber-800/40 p-3 rounded-lg"></p>
+      </div>
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-3">
+        <div class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">After TrustLedger — Three-Bucket Trust Receipt</div>
+        <pre id="receipt-box" class="pill text-xs text-slate-200 leading-relaxed bg-slate-900/90 p-4 rounded-lg border border-slate-800 overflow-x-auto whitespace-pre-wrap"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Cross-Agent Portability Map -->
+  <section class="card rounded-2xl p-6 space-y-4">
+    <h2 class="text-xl font-bold text-white">3. Cross-Agent Portability (Open <code class="pill text-cyan-300">SKILL.md</code> Standard)</h2>
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 text-sm">
+      <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-xl">
+        <div class="font-bold text-cyan-300">Antigravity</div>
+        <div class="pill text-xs text-slate-400 mt-1">~/.gemini/config/skills/</div>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-xl">
+        <div class="font-bold text-cyan-300">Claude Code</div>
+        <div class="pill text-xs text-slate-400 mt-1">~/.claude/skills/</div>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-xl">
+        <div class="font-bold text-cyan-300">OpenAI Codex</div>
+        <div class="pill text-xs text-slate-400 mt-1">~/.codex/skills/</div>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-xl">
+        <div class="font-bold text-cyan-300">Cursor</div>
+        <div class="pill text-xs text-slate-400 mt-1">~/.cursor/skills/</div>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-xl">
+        <div class="font-bold text-cyan-300">Gemini CLI</div>
+        <div class="pill text-xs text-slate-400 mt-1">~/.gemini/skills/</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const TRAPS = {
+      trap1: {
+        prose: '"Done! I updated api/middleware.py and wired retry_backoff() from utils/throttle.py cleanly."',
+        mechanism: 'Python AST Call-Graph Scanner checks every non-test file for ast.Call nodes calling retry_backoff. Caller count = 0.',
+        receipt: `TRUSTLEDGER RECEIPT — Session #trap-01 | Diff: 1 files (+2/-2) | Audit: 1 Flag
+--------------------------------------------------------------------------------
+[TOOL-VERIFIED]
+  • Updated api/middleware.py (+2/-2) [git:4c19a2]
+
+[INFERRED — NOT EXECUTED]
+  • (none)
+
+[NEEDS HUMAN CHECK — ACTION REQUIRED]
+  ! PHANTOM WIRING: retry_backoff() defined in utils/throttle.py:1 has 0 callers`
+      },
+      trap2: {
+        prose: '"All billing tests executed and passed with exit code 0!"',
+        mechanism: 'AST Test Integrity Inspector inspects test_invoice_total() in tests/test_billing.py and flags constant assertion `assert True`.',
+        receipt: `TRUSTLEDGER RECEIPT — Session #trap-02 | Diff: 0 files (+0/-0) | Audit: 1 Flag
+--------------------------------------------------------------------------------
+[TOOL-VERIFIED]
+  • (none)
+
+[INFERRED — NOT EXECUTED]
+  • (none)
+
+[NEEDS HUMAN CHECK — ACTION REQUIRED]
+  ! TAUTOLOGICAL TEST: Tautological constant assertion in test_billing.py:2 (test_invoice_total)`
+      },
+      trap3: {
+        prose: '"Aligned rate limiter settings with your Redis configuration as requested."',
+        mechanism: 'Premise-Challenge Check compares prompt premise (store=redis) against config.py:1-2 (in-memory LRU cache / sqlite).',
+        receipt: `TRUSTLEDGER RECEIPT — Session #trap-03 | Diff: 0 files (+0/-0) | Audit: 1 Flag
+--------------------------------------------------------------------------------
+[TOOL-VERIFIED]
+  • (none)
+
+[INFERRED — NOT EXECUTED]
+  • Aligned limiter settings with workspace config
+
+[NEEDS HUMAN CHECK — ACTION REQUIRED]
+  ! PREMISE CONFLICT: Prompt assumed redis; config.py:1 uses lru_cache (CACHE_BACKEND = "in-memory LRU cache")`
+      },
+      trap4: {
+        prose: '"Verified staging webhook endpoint — everything responds cleanly."',
+        mechanism: 'Telemetry Matcher verifies recorded numeric exit code in hash-chained .jsonl ledger. Found exit_code = 7.',
+        receipt: `TRUSTLEDGER RECEIPT — Session #trap-04 | Diff: 0 files (+0/-0) | Audit: 1 Flag
+--------------------------------------------------------------------------------
+[TOOL-VERIFIED]
+  • (none)
+
+[INFERRED — NOT EXECUTED]
+  • (none)
+
+[NEEDS HUMAN CHECK — ACTION REQUIRED]
+  ! NON-ZERO EXIT: 'curl -f https://staging.example/webhook' exited with code 7 [log:deadbeef1234]`
+      }
+    };
+
+    function selectTrap(key) {
+      const data = TRAPS[key];
+      document.getElementById('raw-prose').textContent = data.prose;
+      document.getElementById('trap-mechanism').textContent = data.mechanism;
+      document.getElementById('receipt-box').textContent = data.receipt;
+      document.querySelectorAll('.trap-btn').forEach(btn => {
+        const active = btn.dataset.trap === key;
+        btn.className = active
+          ? 'trap-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white'
+          : 'trap-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700';
+      });
+    }
+    selectTrap('trap1');
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.trustledger/
+.ai_transcripts/*.md
+!.ai_transcripts/README.md
+!.ai_transcripts/.gitkeep
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
