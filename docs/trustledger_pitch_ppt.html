@@ -736,26 +736,26 @@
       const clock = setInterval(() => {
         const s = ((Date.now() - t0) / 1000).toFixed(1);
         document.getElementById('sim-timer').textContent = s + 's';
-        if (s >= 6.5) clearInterval(clock);
+        if (s >= 13.0) clearInterval(clock);
       }, 100);
       simTimers.push(clock);
 
-      simTimers.push(setTimeout(() => document.getElementById('msg-1').classList.add('show'), 250));
+      simTimers.push(setTimeout(() => document.getElementById('msg-1').classList.add('show'), 400));
       simTimers.push(setTimeout(() => {
         document.getElementById('build-box').classList.add('show');
         requestAnimationFrame(() => {
           document.getElementById('build-fill').style.width = '100%';
           document.getElementById('build-pct').textContent = '100%';
         });
-      }, 800));
-      simTimers.push(setTimeout(() => document.getElementById('msg-2').classList.add('show'), 3100));
-      simTimers.push(setTimeout(() => document.getElementById('book-btn').classList.add('clicked'), 4000));
+      }, 2000));
+      simTimers.push(setTimeout(() => document.getElementById('msg-2').classList.add('show'), 4800));
+      simTimers.push(setTimeout(() => document.getElementById('book-btn').classList.add('clicked'), 7400));
       simTimers.push(setTimeout(() => {
         document.getElementById('browser-pane').classList.add('shake');
         document.getElementById('crash-banner').classList.add('show');
-      }, 4350));
-      simTimers.push(setTimeout(() => document.getElementById('msg-3').classList.add('show'), 5200));
-      simTimers.push(setTimeout(() => document.getElementById('msg-4').classList.add('show'), 6100));
+      }, 7900));
+      simTimers.push(setTimeout(() => document.getElementById('msg-3').classList.add('show'), 10200));
+      simTimers.push(setTimeout(() => document.getElementById('msg-4').classList.add('show'), 13000));
     }
 
     function goTo(idx) {
